@@ -4,12 +4,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ModaMasculina</title>
+    <title>Menswear Store</title>
     <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="icons/css/all.css">
-    <!-- <link rel="stylesheet" href="css/style.css"> -->
-    <link rel="stylesheet" href="fontawesome/css/all.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Admin/icons/css/all.css">
 
     <style>
         * {
@@ -27,7 +24,7 @@
             font-size: 18px;
         }
 
-   
+
 
         .navbar-brand {
             color: #ffffff;
@@ -47,21 +44,21 @@
     <nav class="navbar navbar-expand-sm navbar-dark sticky-top" style="background-color: #1a2130;">
         <div class="container-fluid">
             <div class="navbar-header">
-                <a class="navbar-brand font-weight-bold" href="/Projeto Final/index.php">Moda<span style="color: red;">Masculina</span></a>
+                <a class="navbar-brand font-weight-bold" href="index.php">Menswear<span style="color: red;">Store</span></a>
             </div>
             <button class=" navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ml-auto">
-                    <li class="nav-item"><a class="nav-link <?php echo $paginaActual == 'posts.php' ? 'mudar_cor_link' : ''; ?>" href="/Projeto Final/posts.php">Posts</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo $paginaActual == 'sobre.php' ? 'mudar_cor_link' : ''; ?>" href="/Projeto Final/sobre.php">Sobre</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo $paginaActual == 'loja.php' ? 'mudar_cor_link' : ''; ?>" href="/Projeto Final/loja.php">Loja</a></li>
-                    <li class="nav-item"><a class="nav-link <?php echo $paginaActual == 'contacto.php' ? 'mudar_cor_link' : ''; ?>" href="/Projeto Final/contacto.php">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link <?php echo $paginaActual == 'posts.php' ? 'mudar_cor_link' : ''; ?>" href="posts.php">Posts</a></li>
+                    <li class="nav-item"><a class="nav-link <?php echo $paginaActual == 'sobre.php' ? 'mudar_cor_link' : ''; ?>" href="sobre.php">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link <?php echo $paginaActual == 'loja.php' ? 'mudar_cor_link' : ''; ?>" href="loja.php">Loja</a></li>
+                    <li class="nav-item"><a class="nav-link <?php echo $paginaActual == 'contacto.php' ? 'mudar_cor_link' : ''; ?>" href="contacto.php">Contacto</a></li>
                 </ul>
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link <?php echo $paginaActual == 'login.php' ? 'mudar_cor_link' : ''; ?>" href="/Projeto Final/login.php"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a class="nav-link <?php echo $paginaActual == 'login.php' ? 'mudar_cor_link' : ''; ?>" href="login.php"><i class="fas fa-sign-in-alt"></i> Login</a>
                     </li>
                 </ul>
             </div>

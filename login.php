@@ -1,4 +1,4 @@
-<?php 
+<?php
 require_once 'Config/conexao.php'
 ?>
 <!DOCTYPE html>
@@ -7,11 +7,11 @@ require_once 'Config/conexao.php'
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Moda Masculina</title>
+    <title>Entrar — Menswear Store</title>
     <link rel="stylesheet" href="Public/css/bootstrap.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <!-- <link rel="stylesheet" href="Public/css/style.css"> -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="Admin/icons/css/all.css">
     <style>
         .btn-back {
             color: #6c757d;
@@ -68,9 +68,6 @@ require_once 'Config/conexao.php'
         </div>
     </section>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    <!-- <script>
-        alert('Para entrar como Admin use: arlindolazaro@gmail.com; Senha:1234');
-    </script> -->
 </body>
 
 </html>

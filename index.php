@@ -101,7 +101,7 @@
 <div class="container-fluid py-5 bg-light">
     <div class="row">
         <div class="col-md-12 text-center">
-            <h2 class="font-weight-bold mb-4">Tendências Atuais em Moda Masculina</h2>
+            <h2 class="font-weight-bold mb-4">Tendências Atuais em Menswear Store</h2>
             <p>Explore as últimas tendências em moda masculina, desde cortes de cabelo até estilo de rua.</p>
         </div>
     </div>
@@ -112,26 +112,26 @@
     <div class="row px-xl-5 pb-3">
         <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
             <div class="d-flex align-items-center border mb-4 feature-box" style="padding: 30px;">
-                <h1 class="fa fa-check text-primary m-0 mr-3"><i></i></h1>
-                <h4 class="font-weight-semi-bold m-0">Qualidade</h4>
+                <h1 class="fa fa-file-alt text-primary m-0 mr-3"><i></i></h1>
+                <h4 class="font-weight-semi-bold m-0">Publicações</h4>
             </div>
         </div>
         <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
             <div class="d-flex align-items-center border mb-4 feature-box" style="padding: 30px;">
-                <h1 class="fa fa-shipping-fast text-primary m-0 mr-2"></h1>
-                <h4 class="font-weight-semi-bold m-0">Entrega</h4>
+                <h1 class="fa fa-envelope text-primary m-0 mr-2"></h1>
+                <h4 class="font-weight-semi-bold m-0">Contacto</h4>
             </div>
         </div>
         <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
             <div class="d-flex align-items-center border mb-4 feature-box" style="padding: 30px;">
-                <h1 class="fas fa-exchange-alt text-primary m-0 mr-3"></h1>
-                <h4 class="font-weight-semi-bold m-0">Devolução</h4>
+                <h1 class="fa fa-list-alt text-primary m-0 mr-3"></h1>
+                <h4 class="font-weight-semi-bold m-0">Categorias</h4>
             </div>
         </div>
         <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
             <div class="d-flex align-items-center border mb-4 feature-box" style="padding: 30px;">
-                <h1 class="fa fa-phone-volume text-primary m-0 mr-3"></h1>
-                <h4 class="font-weight-semi-bold m-0">Suporte</h4>
+                <h1 class="fa fa-user-shield text-primary m-0 mr-3"></h1>
+                <h4 class="font-weight-semi-bold m-0">Administração</h4>
             </div>
         </div>
     </div>

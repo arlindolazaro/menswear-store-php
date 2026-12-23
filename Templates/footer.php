@@ -28,10 +28,10 @@
         <div class="container text-center text-md-start mt-5">
             <div class="row mt-3">
                 <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-                    <h6 class="text-uppercase fw-bold">Moda<span style="color: red;">Masculina</span></h6>
+                    <h6 class="text-uppercase fw-bold">Menswear<span style="color: red;">Store</span></h6>
                     <hr class="mb-4 mt-0 d-inline-block mx-auto" style="width: 60px; background-color: #7c4dff; height: 2px;" />
                     <p>
-                        O blog ModaMasculina é seu destino para todas as últimas tendências, dicas e conselhos sobre moda para homens. Desde o casual ao formal, oferecemos insights para todos os estilos.
+                        O Menswear Store reúne publicações sobre vestuário masculino e disponibiliza um formulário de contacto.
                     </p>
                 </div>
 
