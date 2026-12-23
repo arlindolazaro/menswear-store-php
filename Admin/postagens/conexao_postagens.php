@@ -1,12 +1,4 @@
 <?php
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "db_blog";
-
-$conn = new mysqli($servername, $username, $password, $dbname);
-
-if ($conn->connect_error) {
-    die("Conexão falhou: " . $conn->connect_error);
-}
-
+require_once __DIR__ . '/../../Config/admin_auth.php';
+require_once __DIR__ . '/../data/conexao.php';
+$conn = getDbConnection();

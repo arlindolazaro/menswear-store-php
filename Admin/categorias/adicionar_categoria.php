@@ -1,8 +1,5 @@
 <?php
-$servidor = "localhost";
-$usuario = "root";
-$senha = "";
-$dbname = "db_blog";
+require_once __DIR__ . '/../../Config/admin_auth.php';
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     if (isset($_POST['nome_categoria'], $_POST['descricao'])) {
@@ -11,7 +8,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $data_criacao = date('Y-m-d H:i:s'); // Obtém a data atual
 
         try {
-            $conn = new PDO("mysql:host=$servidor;dbname=$dbname", $usuario, $senha);
+            $conn = getDbConnection();
             $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
             $stmt = $conn->prepare("INSERT INTO categorias (nome_categoria, descricao, data_criacao) VALUES (?, ?, ?)");

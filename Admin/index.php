@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . '/../Config/admin_auth.php';
+?>
 <!-- AUTOR: ARLINDO LAZARO CAU JUNIOR -->
 <?php
 include_once 'reparticoes/total_usuarios.php';
@@ -13,16 +16,15 @@ include_once 'reparticoes/total_mensagens.php';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Moda Masculina</title>
+  <title>Dashboard Menswear Store</title>
   <link rel="stylesheet" href="icons/css/all.css">
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous" />
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 </head>
 
 <body>
   <nav class="navbar navbar-expand-sm navbar-dark bg-dark p-0">
     <div class="container">
-      <a href="index.php" class="navbar-brand">Moda Masculina</a>
+      <a href="index.php" class="navbar-brand">Menswear Store</a>
       <button class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
         <span class="navbar-toggler-icon"></span>
       </button>
@@ -60,7 +62,7 @@ include_once 'reparticoes/total_mensagens.php';
             </div>
           </li>
           <li class="nav-item">
-            <a href="../login.php" class="nav-link">
+            <a href="../logout.php" class="nav-link">
               <i class="fas fa-user-times"></i> Logout
             </a>
           </li>
@@ -112,7 +114,7 @@ include_once 'reparticoes/total_mensagens.php';
               <h4 class="display-4">
                 <i class="fas fa-comments"></i> <?php echo $total_comentarios ?>
               </h4>
-              <a href="Comentario/comentarios.php" class="btn btn-sm btn-outline-light">Ver Todos</a>
+              <a href="comentario/comentarios.php" class="btn btn-sm btn-outline-light">Ver Todos</a>
             </div>
           </div>
         </div>
@@ -123,7 +125,7 @@ include_once 'reparticoes/total_mensagens.php';
               <h4 class="display-4">
                 <i class="fas fa-users"></i> <?php echo $total_usuarios; ?>
               </h4>
-              <a href="Users/usuarios.php" class="btn btn-sm btn-outline-light">Ver Todos</a>
+              <a href="users/usuarios.php" class="btn btn-sm btn-outline-light">Ver Todos</a>
             </div>
           </div>
         </div>

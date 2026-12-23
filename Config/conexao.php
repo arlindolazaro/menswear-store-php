@@ -1,38 +1,52 @@
 <?php
-session_start();
 
-if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["loginEmail"]) && isset($_POST["loginPassword"])) {
-    $loginEmail = $_POST["loginEmail"];
-    $loginPassword = $_POST["loginPassword"];
+require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/session.php';
+startSecureSession();
 
-    try {
-        $conn = new PDO("mysql:dbname=db_blog;host=localhost", "root", "");
-        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    return;
+}
 
-        $sql = "SELECT * FROM usuarios WHERE email = :email AND senha = :senha";
-        $stmt = $conn->prepare($sql);
-        $stmt->execute([':email' => $loginEmail, ':senha' => $loginPassword]);
+$email = filter_input(INPUT_POST, 'loginEmail', FILTER_VALIDATE_EMAIL);
+$password = $_POST['loginPassword'] ?? '';
+if (!$email || !is_string($password) || $password === '') {
+    $_SESSION['error_message'] = 'Seu e-mail ou senha estão incorretos.';
+    header('Location: ../login.php');
+    exit;
+}
 
-        if ($stmt->rowCount() > 0) {
-            $user = $stmt->fetch(PDO::FETCH_ASSOC);
-            $_SESSION["logged_in"] = true;
-            
-            // Verificar se é um administrador
-            if ($user['tipo'] === 'admin') {
-                header("Location: ../Admin/index.php");
-            } else {
-                header("Location: ../index.php");
-            }
-            exit();
-        } else {
-            $_SESSION["error_message"] = "Seu e-mail ou senha estão incorretos.";
-            header("Location: ../login.php");
-            exit();
-        }
-    } catch (PDOException $e) {
-        echo "Erro: " . $e->getMessage();
+try {
+    $connection = getDbConnection();
+    $statement = $connection->prepare('SELECT id, nome, email, senha, tipo FROM usuarios WHERE email = :email LIMIT 1');
+    $statement->execute(['email' => $email]);
+    $user = $statement->fetch();
+
+    $isValidPassword = $user && password_verify($password, $user['senha']);
+    if ($user && !$isValidPassword && password_get_info($user['senha'])['algoName'] === 'unknown' && hash_equals($user['senha'], $password)) {
+        $upgradedHash = password_hash($password, PASSWORD_DEFAULT);
+        $upgrade = $connection->prepare('UPDATE usuarios SET senha = :senha WHERE id = :id');
+        $upgrade->execute(['senha' => $upgradedHash, 'id' => $user['id']]);
+        $isValidPassword = true;
     }
 
-    $conn = null;
+    if (!$user || !$isValidPassword) {
+        $_SESSION['error_message'] = 'Seu e-mail ou senha estão incorretos.';
+        header('Location: ../login.php');
+        exit;
+    }
+
+    session_regenerate_id(true);
+    $_SESSION['logged_in'] = true;
+    $_SESSION['user_id'] = (int) $user['id'];
+    $_SESSION['user_name'] = $user['nome'];
+    $_SESSION['tipo'] = $user['tipo'];
+
+    header('Location: ' . ($user['tipo'] === 'admin' ? '../Admin/index.php' : '../index.php'));
+    exit;
+} catch (PDOException $exception) {
+    error_log('Login database error: ' . $exception->getMessage());
+    $_SESSION['error_message'] = 'Não foi possível iniciar sessão. Tente novamente mais tarde.';
+    header('Location: ../login.php');
+    exit;
 }
-?>

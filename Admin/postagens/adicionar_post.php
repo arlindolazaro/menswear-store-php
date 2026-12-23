@@ -1,62 +1,77 @@
 <?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $servidor = "localhost";
-    $usuario = "root";
-    $senha = "";
-    $dbname = "db_blog";
+require_once __DIR__ . '/../../Config/admin_auth.php';
 
-    $conn = new mysqli($servidor, $usuario, $senha, $dbname);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    return;
+}
 
-    if ($conn->connect_error) {
-        die("Erro de conexão: " . $conn->connect_error);
+$title = trim((string) ($_POST['titulo'] ?? ''));
+$author = trim((string) ($_POST['autor'] ?? ''));
+$content = trim((string) ($_POST['conteudo'] ?? ''));
+$categoryId = filter_input(INPUT_POST, 'categoria', FILTER_VALIDATE_INT);
+$imageName = '';
+
+if ($title === '' || $author === '' || $content === '' || !$categoryId) {
+    header('Location: posts.php?error=invalid_post');
+    exit;
+}
+
+try {
+    $connection = getDbConnection();
+    $categoryStatement = $connection->prepare('SELECT nome_categoria FROM categorias WHERE id = :id');
+    $categoryStatement->execute(['id' => $categoryId]);
+    $categoryName = $categoryStatement->fetchColumn();
+    if ($categoryName === false) {
+        header('Location: posts.php?error=invalid_category');
+        exit;
     }
 
-    $campos = ['titulo', 'autor', 'conteudo', 'categoria'];
-    $faltando = array_filter($campos, function ($campo) {
-        return !isset($_POST[$campo]);
-    });
+    if (isset($_FILES['imagem']) && $_FILES['imagem']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $upload = $_FILES['imagem'];
+        if ($upload['error'] !== UPLOAD_ERR_OK || $upload['size'] > 5 * 1024 * 1024) {
+            header('Location: posts.php?error=invalid_image');
+            exit;
+        }
 
-    if (!empty($faltando)) {
-        echo "<script>alert('Por favor, preencha todos os campos do formulário.'); window.location.href = 'posts.php';</script>";
-    } else {
-        $titulo = $_POST['titulo'];
-        $nome_autor = $_POST['autor'];
-        $conteudo = $_POST['conteudo'];
-        $categoria = $_POST['categoria'];
+        $fileInfo = new finfo(FILEINFO_MIME_TYPE);
+        $extensionByMime = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/gif' => 'gif',
+            'image/webp' => 'webp',
+        ];
+        $mimeType = $fileInfo->file($upload['tmp_name']);
+        if (!isset($extensionByMime[$mimeType])) {
+            header('Location: posts.php?error=invalid_image');
+            exit;
+        }
 
-        $stmt_categoria = $conn->prepare("SELECT nome_categoria FROM categorias WHERE id = ?");
-        $stmt_categoria->bind_param("i", $categoria);
-        $stmt_categoria->execute();
-        $resultado_categoria = $stmt_categoria->get_result();
+        $uploadDirectory = __DIR__ . DIRECTORY_SEPARATOR . 'uploads';
+        if (!is_dir($uploadDirectory) && !mkdir($uploadDirectory, 0755, true) && !is_dir($uploadDirectory)) {
+            throw new RuntimeException('Não foi possível criar a pasta de uploads.');
+        }
 
-        if ($resultado_categoria->num_rows > 0) {
-            $nome_categoria = $resultado_categoria->fetch_assoc()['nome_categoria'];
-
-            if ($_FILES['imagem']['error'] === 0) {
-                $imagem = $_FILES['imagem']['name'];
-                $diretorio_imagem = "uploads/" . basename($imagem);
-
-                if (move_uploaded_file($_FILES['imagem']['tmp_name'], $diretorio_imagem)) {
-                    $stmt = $conn->prepare("INSERT INTO posts (nome_autor, titulo, conteudo, imagem, data_publicacao, categoria) VALUES (?, ?, ?, ?, NOW(), ?)");
-                    $stmt->bind_param("sssss", $nome_autor, $titulo, $conteudo, $imagem, $nome_categoria);
-
-                    if ($stmt->execute()) {
-                        $mensagem = "Novo post criado com sucesso";
-                    } else {
-                        $mensagem = "Erro: " . $conn->error;
-                    }
-
-                    echo "<script>alert('$mensagem'); window.location.href = 'posts.php';</script>";
-                } else {
-                    echo "<script>alert('Falha ao fazer upload da imagem.'); window.location.href = 'posts.php';</script>";
-                }
-            } else {
-                echo "<script>alert('Erro ao fazer upload da imagem: " . $_FILES['imagem']['error'] . "'); window.location.href = 'posts.php';</script>";
-            }
-        } else {
-            echo "<script>alert('Categoria não encontrada.'); window.location.href = 'posts.php';</script>";
+        $imageName = bin2hex(random_bytes(16)) . '.' . $extensionByMime[$mimeType];
+        if (!move_uploaded_file($upload['tmp_name'], $uploadDirectory . DIRECTORY_SEPARATOR . $imageName)) {
+            throw new RuntimeException('Não foi possível guardar a imagem enviada.');
         }
     }
 
-    $conn->close();
+    $statement = $connection->prepare(
+        'INSERT INTO posts (nome_autor, titulo, conteudo, imagem, data_publicacao, categoria) VALUES (:autor, :titulo, :conteudo, :imagem, NOW(), :categoria)'
+    );
+    $statement->execute([
+        'autor' => $author,
+        'titulo' => $title,
+        'conteudo' => $content,
+        'imagem' => $imageName,
+        'categoria' => $categoryName,
+    ]);
+
+    header('Location: posts.php?created=1');
+    exit;
+} catch (Throwable $exception) {
+    error_log('Post creation error: ' . $exception->getMessage());
+    header('Location: posts.php?error=post_create');
+    exit;
 }

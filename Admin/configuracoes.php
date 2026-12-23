@@ -1,3 +1,6 @@
+<?php
+require_once __DIR__ . '/../Config/admin_auth.php';
+?>
 <!-- BOM NESSA PARTE QUIS CRIAR UM EXEMPLO DE COMO SERIA CASO O ADMIN ESTIVESSE AUTENTICADO
     MAS O MEU DASBOARD/BLOG NAO TEM ESSAS FUNCIONALIDADE, SIMPLESMENTE SO FAZ LOGIN/CADASTRO
 -->
@@ -7,16 +10,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Configurações Moda Masculina</title>
+    <title>Configurações Menswear Store</title>
     <link rel="stylesheet" href="icons/css/all.css">
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css" integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp" crossorigin="anonymous" />
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 </head>
 
 <body>
     <nav class="navbar navbar-expand-sm navbar-dark bg-dark p-0">
         <div class="container">
-            <a href="index.php" class="navbar-brand">Moda Masculina</a>
+            <a href="index.php" class="navbar-brand">Menswear Store</a>
             <button class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -54,7 +56,7 @@
                         </div>
                     </li>
                     <li class="nav-item">
-                        <a href="../login.php" class="nav-link">
+                        <a href="../logout.php" class="nav-link">
                             <i class="fas fa-user-times"></i> Logout
                         </a>
                     </li>

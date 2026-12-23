@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro - Moda Masculina</title>
+    <title>Cadastro - Menswear Store</title>
     <link rel="stylesheet" href="Public/css/bootstrap.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <!-- <link rel="stylesheet" href="Public/css/style.css"> -->
@@ -35,11 +35,11 @@
                                     <span id="emailErro" class="error"></span>
                                 </div>
                                 <div class="form-outline mb-4">
-                                    <input type="password" name="password" id="signupPassword" class="form-control form-control-md" placeholder="Senha" required />
+                                    <input type="password" name="password" id="signupPassword" class="form-control form-control-md" placeholder="Senha" minlength="8" required />
                                     <span id="senhaErro" class="error"></span>
                                 </div>
                                 <div class="form-outline mb-4">
-                                    <input type="password" name="confirm_password" id="signupConfirmPassword" class="form-control form-control-md" placeholder="Confirmar senha" required />
+                                    <input type="password" name="confirm_password" id="signupConfirmPassword" class="form-control form-control-md" placeholder="Confirmar senha" minlength="8" required />
                                     <span id="confirmarSenhaErro" class="error"></span>
                                 </div>
                                 <button class="btn btn-primary btn-md px-5" type="submit">Cadastrar</button>

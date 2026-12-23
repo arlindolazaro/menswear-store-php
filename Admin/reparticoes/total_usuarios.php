@@ -1,11 +1,8 @@
 <?php
-$servidor = "localhost";
-$usuario = "root";
-$senha = "";
-$dbname = "db_blog";
+require_once __DIR__ . '/../../Config/admin_auth.php';
 
 try {
-    $conn = new PDO("mysql:host=$servidor;dbname=$dbname", $usuario, $senha);
+    $conn = getDbConnection();
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $stmt = $conn->query("SELECT COUNT(*) AS total_usuarios FROM usuarios");
     $total_usuarios = $stmt->fetchColumn();
