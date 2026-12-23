@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/Config/database.php';
+$conn = getDbConnection();
 include 'Templates/header.php';
-include_once 'Admin/data/conexao.php';
 ?>
 
 <div class="container-fluid py-5">
@@ -112,7 +113,7 @@ include_once 'Admin/data/conexao.php';
                         <button class="btn btn-primary btn-plus"><i class="fa fa-plus"></i></button>
                     </div>
                 </div>
-                <button class="btn btn-primary px-3"><i class="fa fa-shopping-cart mr-1"></i> Adicionar ao carrinho</button>
+                <p class="text-muted small mb-0">Apresentação estática — compra não disponível.</p>
             </div>
             <div class="d-flex pt-2">
                 <p class="text-dark font-weight-medium mb-0 mr-2">Compartilhar:</p>
@@ -188,8 +189,6 @@ include_once 'Admin/data/conexao.php';
                             <h4 class="mb-4">Outros comentários</h4>
                             <!-- Parte dos comentarios -->
                             <?php
-                            include 'Admin/comentario/conexao_comentario.php';
-
                             if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 $comment = $_POST['comment'];
                                 $name = $_POST['name'];
@@ -197,9 +196,6 @@ include_once 'Admin/data/conexao.php';
                                 $date = date("Y-m-d H:i:s");
 
                                 try {
-                                    $conn = new PDO("mysql:host=$servidor;dbname=$dbname", $usuario, $senha);
-                                    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
                                     $stmt = $conn->prepare("INSERT INTO comentarios (nome, email, comentario, data) VALUES (?, ?, ?, ?)");
                                     $stmt->bindParam(1, $name);
                                     $stmt->bindParam(2, $email);
@@ -209,17 +205,15 @@ include_once 'Admin/data/conexao.php';
                                     if ($stmt->execute()) {
                                         echo "<p class='text-success'>Comentário enviado com sucesso!</p>";
                                     } else {
-                                        echo "<p class='text-danger'>Erro ao enviar o comentário: " . $conn->$error . "</p>";
+                                        echo "<p class='text-danger'>Não foi possível enviar o comentário.</p>";
                                     }
                                 } catch (PDOException $e) {
-                                    echo "<p class='text-danger'>Erro ao conectar: " . $e->getMessage() . "</p>";
+                                    error_log('Comment submission error: ' . $e->getMessage());
+                                    echo "<p class='text-danger'>Não foi possível enviar o comentário.</p>";
                                 }
                             }
 
                             try {
-                                $conn = new PDO("mysql:host=$servidor;dbname=$dbname", $usuario, $senha);
-                                $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-
                                 $stmt = $conn->query("SELECT id, nome, comentario, data FROM comentarios");
                                 $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -228,8 +222,8 @@ include_once 'Admin/data/conexao.php';
                                         echo "<div class='media mb-4'>";
                                         echo "<img src='Images/avatar.png' alt='Image' class='img-fluid mr-3 mt-1' style='width: 45px;'>";
                                         echo "<div class='media-body'>";
-                                        echo "<h6>{$row['nome']} <small> - <i>{$row['data']}</i></small></h6>";
-                                        echo "<p>{$row['comentario']}</p>";
+                                        echo "<h6>" . htmlspecialchars($row['nome'], ENT_QUOTES, 'UTF-8') . " <small> - <i>" . htmlspecialchars($row['data'], ENT_QUOTES, 'UTF-8') . "</i></small></h6>";
+                                        echo "<p>" . htmlspecialchars($row['comentario'], ENT_QUOTES, 'UTF-8') . "</p>";
                                         echo "</div>";
                                         echo "</div>";
                                     }
@@ -240,7 +234,6 @@ include_once 'Admin/data/conexao.php';
                                 echo "<p class='text-danger'>Erro ao conectar: " . $e->getMessage() . "</p>";
                             }
 
-                            $conn = null;
                             ?>
 
                             <!-- FIM dos comentarios -->

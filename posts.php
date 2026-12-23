@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/Config/database.php';
+$conn = getDbConnection();
 include 'Templates/header.php';
-include_once 'Admin/data/conexao.php';
 ?>
 
 <style>
@@ -42,29 +43,26 @@ include_once 'Admin/data/conexao.php';
     <br>
     <div class="row">
         <?php
-        include_once 'Admin/postagens/adicionar_post.php';
-        include_once 'Admin/postagens/conexao_postagens.php';
-        $sql = "SELECT * FROM posts ORDER BY data_publicacao DESC";
-        $result = $conn->query($sql);
+        $posts = $conn->query('SELECT * FROM posts ORDER BY data_publicacao DESC')->fetchAll(PDO::FETCH_ASSOC);
 
-        if ($result->num_rows > 0) {
-            while ($row = $result->fetch_assoc()) {
+        if ($posts !== []) {
+            foreach ($posts as $row) {
         ?>
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card">
                         <?php if ($row['imagem']) { ?>
-                            <img src="Admin/postagens/uploads/<?php echo $row['imagem']; ?>" class="card-img-top p-3" alt="blog-image" width="400" height="250">
+                            <img src="Admin/postagens/uploads/<?php echo rawurlencode($row['imagem']); ?>" class="card-img-top p-3" alt="blog-image" width="400" height="250">
                         <?php } ?>
                         <div class="card-body">
-                            <h2><?php echo substr($row['titulo'], 0, 20) . "..."; ?></h2> <!-- A ideia aqui é diminuir o texto caso seja muito grande,para evitar estragar o card-->
-                            <p class="card-text"><?php echo substr($row['conteudo'], 0, 40) . "..."; ?></p>
+                            <h2><?php echo htmlspecialchars(substr($row['titulo'], 0, 20) . '...', ENT_QUOTES, 'UTF-8'); ?></h2>
+                            <p class="card-text"><?php echo htmlspecialchars(substr($row['conteudo'], 0, 40) . '...', ENT_QUOTES, 'UTF-8'); ?></p>
                             <div class="d-flex justify-content-between">
-                                <p class="mb-0"><span class="badge badge-primary"><?php echo $row['categoria']; ?></span></p>
-                                <p class="mb-0"><?php echo date('d/m/Y', strtotime($row['data_publicacao'])); ?></p>
+                                <p class="mb-0"><span class="badge badge-primary"><?php echo htmlspecialchars($row['categoria'], ENT_QUOTES, 'UTF-8'); ?></span></p>
+                                <p class="mb-0"><?php echo htmlspecialchars(date('d/m/Y', strtotime($row['data_publicacao'])), ENT_QUOTES, 'UTF-8'); ?></p>
                             </div>
                             <div class="d-flex align-items-center mt-3">
-                                <img src="/Projeto Final/Images/avatar.png" class="rounded-circle mr-2" alt="author" width="40" height="40">
-                                <p class="mb-0">By - <span><?php echo $row['nome_autor']; ?></span></p>
+                                <img src="Images/avatar.png" class="rounded-circle mr-2" alt="author" width="40" height="40">
+                                <p class="mb-0">Por <span><?php echo htmlspecialchars($row['nome_autor'], ENT_QUOTES, 'UTF-8'); ?></span></p>
                             </div>
                         </div>
                     </div>
@@ -75,14 +73,13 @@ include_once 'Admin/data/conexao.php';
             echo "Nenhuma postagem encontrada Docente.";
         }
 
-        $conn->close();
         ?>
     </div>
 </section>
 <div class="container-fluid py-5 bg-light">
     <div class="row">
         <div class="col-md-12 text-center">
-            <h2 class="font-weight-bold mb-4">Tendências Atuais em Moda Masculina</h2>
+            <h2 class="font-weight-bold mb-4">Tendências Atuais em Menswear Store</h2>
             <p>Explore as últimas tendências em moda masculina, desde cortes de cabelo até estilo de rua.</p>
         </div>
     </div>

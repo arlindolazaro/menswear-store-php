@@ -1,7 +1,4 @@
-<?php require_once "Templates/header.php";
-include_once 'Admin/data/conexao.php';
-include_once 'Admin/processa_formulario.php';
-?>
+<?php require_once "Templates/header.php"; ?>
 
 <div class="container-fluid pt-5">
     <div class="text-center mb-4">
@@ -10,22 +7,22 @@ include_once 'Admin/processa_formulario.php';
     <hr style="width: 20%; border-color: #000; border-width: 2px; margin: auto;">
     <div class="row px-xl-5 mt-5">
         <div class="col-lg-7 mb-3">
-            <form action="Admin/processa_formulario.php" method="POST">
+            <form action="processa_formulario.php" method="POST">
                 <div class="contact-form">
                     <div class="control-group">
-                        <input type="text" class="form-control bg-secondary1" name="nome" placeholder="Nome" required/>
+                        <input type="text" class="form-control bg-secondary1" name="nome" placeholder="Nome" required />
                         <p class="help-block text-danger"></p>
                     </div>
                     <div class="control-group">
-                        <input type="email" class="form-control bg-secondary1" name="email" placeholder="Email" required/>
+                        <input type="email" class="form-control bg-secondary1" name="email" placeholder="Email" required />
                         <p class="help-block text-danger"></p>
                     </div>
                     <div class="control-group">
-                        <input type="text" class="form-control bg-secondary1" name="assunto" placeholder="Assunto" required/>
+                        <input type="text" class="form-control bg-secondary1" name="assunto" placeholder="Assunto" required />
                         <p class="help-block text-danger"></p>
                     </div>
                     <div class="control-group">
-                        <textarea class="form-control bg-secondary1" rows="6" name="mensagem" placeholder="Mensagem" required style="resize:none" ></textarea>
+                        <textarea class="form-control bg-secondary1" rows="6" name="mensagem" placeholder="Mensagem" required style="resize:none"></textarea>
                         <p class="help-block text-danger"></p>
                     </div>
                     <div>

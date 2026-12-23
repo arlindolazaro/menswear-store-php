@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+vendor/
+*.log
+*.cache
+Admin/postagens/uploads/*
+!Admin/postagens/uploads/.gitkeep
